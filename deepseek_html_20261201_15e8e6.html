@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЧИО ЧИО — японская парикмахерская в Рязани</title>
+<meta name="description" content="ЧИО ЧИО — сеть японских экспресс-парикмахерских в Рязани. Стрижки от 450 ₽, окрашивание, брови. 5 филиалов, ежедневно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   1. RESET & TOKENS — LIGHT / JAPANESE MINIMAL
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#fcfaf7;
+  --bg-soft:#f7f4ef;
+  --surface:#ffffff;
+  --surface-2:#faf8f4;
+  --text:#1f1d1a;
+  --muted:#8a857e;
+  --accent:#c43a3a;          /* японский красный — мягкий, не агрессивный */
+  --accent-soft:rgba(196,58,58,.08);
+  --accent-muted:#d98a8a;
+  --line:rgba(31,29,26,.08);
+  --line-strong:rgba(31,29,26,.16);
+
+  --ff-display:'Playfair Display',Georgia,'Times New Roman',serif;
+  --ff-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+
+  --container:1340px;
+  --pad:clamp(20px,5vw,64px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:110px;
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--ff-body);
+  font-size:16px;
+  font-weight:400;
+  line-height:1.65;
+  letter-spacing:-.005em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+ul{list-style:none}
+::selection{background:var(--accent);color:#fff}
+
+/* Лёгкая бумажная текстура — почти незаметная */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  z-index:9000;
+  pointer-events:none;
+  opacity:.018;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   2. LAYOUT HELPERS
+   ============================================================ */
+.container{
+  width:100%;
+  max-width:var(--container);
+  margin-inline:auto;
+  padding-inline:var(--pad);
+}
+
+.section{padding:clamp(80px,11vw,150px) 0}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.eyebrow::before{
+  content:'';
+  width:36px;height:1px;
+  background:currentColor;
+  opacity:.7;
+}
+
+.section-title{
+  font-family:var(--ff-display);
+  font-weight:600;
+  font-size:clamp(2.1rem,5vw,4.1rem);
+  line-height:1.04;
+  letter-spacing:-.025em;
+  margin-top:22px;
+}
+.section-title em{
+  font-style:italic;
+  color:var(--accent);
+  font-weight:400;
+}
+
+.section-sub{
+  max-width:46ch;
+  margin-top:20px;
+  color:var(--muted);
+  font-size:clamp(.95rem,1.2vw,1.05rem);
+}
+
+.section-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:40px;
+  margin-bottom:clamp(48px,6vw,80px);
+}
+
+/* ============================================================
+   3. BUTTONS
+   ============================================================ */
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:17px 36px;
+  border:1px solid var(--line-strong);
+  border-radius:100px;
+  background:transparent;
+  color:var(--text);
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  isolation:isolate;
+  transition:color .45s var(--ease), border-color .45s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn > span{position:relative;z-index:2}
+.btn::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:var(--accent);
+  transform:translateY(101%);
+  transition:transform .55s var(--ease);
+}
+.btn:hover{color:#fff;border-color:var(--accent)}
+.btn:hover::before{transform:translateY(0)}
+.btn:active{transform:scale(.985)}
+
+.btn--filled{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+.btn--filled::before{background:var(--text)}
+.btn--filled:hover{color:#fff}
+
+.btn--sm{padding:13px 26px;font-size:10.5px}
+
+.btn .arrow{
+  position:relative;z-index:2;
+  transition:transform .45s var(--ease);
+}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* ============================================================
+   4. PRELOADER
+   ============================================================ */
+.preloader{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:grid;
+  place-items:center;
+  background:var(--bg);
+  transition:transform 1s var(--ease), opacity .6s ease .3s;
+}
+.preloader.is-done{
+  transform:translateY(-100%);
+  opacity:0;
+}
+.preloader__logo{
+  font-family:var(--ff-display);
+  font-size:clamp(28px,5vw,44px);
+  letter-spacing:.34em;
+  padding-left:.34em;
+  color:var(--text);
+  overflow:hidden;
+}
+.preloader__logo span{
+  display:block;
+  animation:preIn 1s var(--ease) both;
+}
+.preloader__bar{
+  position:absolute;
+  left:50%;bottom:calc(50% - 60px);
+  translate:-50% 0;
+  width:min(200px,40vw);
+  height:1px;
+  background:var(--line);
+  overflow:hidden;
+}
+.preloader__bar::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--accent);
+  transform-origin:left;
+  animation:preBar 1.4s var(--ease) forwards;
+}
+@keyframes preIn{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes preBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ============================================================
+   5. CUSTOM CURSOR — ЛЁГКИЙ
+   ============================================================ */
+.cursor-dot,.cursor-ring{
+  position:fixed;
+  top:0;left:0;
+  z-index:9500;
+  border-radius:50%;
+  pointer-events:none;
+  will-change:transform;
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.cursor-dot{
+  width:5px;height:5px;
+  margin:-2.5px 0 0 -2.5px;
+  background:var(--accent);
+}
+.cursor-ring{
+  width:36px;height:36px;
+  margin:-18px 0 0 -18px;
+  border:1px solid rgba(196,58,58,.35);
+  transition:width .35s var(--ease),height .35s var(--ease),
+             margin .35s var(--ease),background .35s ease,
+             border-color .35s ease,opacity .3s ease;
+}
+body.cursor-active .cursor-ring{
+  width:62px;height:62px;
+  margin:-31px 0 0 -31px;
+  background:var(--accent-soft);
+  border-color:transparent;
+}
+
+@media (hover:hover) and (pointer:fine){
+  html.js body{cursor:none}
+  html.js a,html.js button,html.js input,html.js select,html.js label{cursor:none}
+  html.js .cursor-dot,html.js .cursor-ring{opacity:1}
+}
+
+/* ============================================================
+   6. HEADER — ПРОЗРАЧНЫЙ, СВЕТЛЫЙ
+   ============================================================ */
+.header{
+  position:fixed;
+  inset:0 0 auto;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:32px;
+  padding:26px var(--pad);
+  transition:transform .55s var(--ease), padding .45s var(--ease),
+             background .45s ease, backdrop-filter .45s ease,
+             border-color .45s ease;
+  border-bottom:1px solid transparent;
+}
+.header.is-scrolled{
+  padding-block:15px;
+  background:rgba(252,250,247,.82);
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+  backdrop-filter:blur(18px) saturate(130%);
+  border-bottom-color:var(--line);
+}
+.header.is-hidden{transform:translateY(-105%)}
+
+.logo{
+  font-family:var(--ff-display);
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:.32em;
+  padding-left:.32em;
+  color:var(--text);
+  flex-shrink:0;
+  transition:color .3s ease;
+}
+.logo:hover{color:var(--accent)}
+
+.nav{
+  display:flex;
+  align-items:center;
+  gap:clamp(20px,2.6vw,42px);
+}
+.nav__link{
+  position:relative;
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding-block:6px;
+  transition:color .35s ease;
+}
+.nav__link::after{
+  content:'';
+  position:absolute;
+  left:0;bottom:0;
+  width:0;height:1px;
+  background:var(--accent);
+  transition:width .45s var(--ease);
+}
+.nav__link:hover{color:var(--text)}
+.nav__link:hover::after{width:100%}
+
+.header__actions{display:flex;align-items:center;gap:16px;flex-shrink:0}
+
+/* Burger */
+.burger{
+  display:none;
+  position:relative;
+  width:46px;height:46px;
+  border:1px solid var(--line-strong);
+  border-radius:50%;
+  background:transparent;
+  flex-shrink:0;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .35s ease;
+}
+.burger:hover{border-color:var(--accent)}
+.burger span{
+  position:absolute;
+  left:14px;right:14px;
+  height:1.5px;
+  background:var(--text);
+  border-radius:2px;
+  transition:transform .45s var(--ease), opacity .25s ease;
+}
+.burger span:nth-child(1){top:18px}
+.burger span:nth-child(2){top:23px}
+.burger span:nth-child(3){top:28px}
+body.menu-open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* Mobile overlay nav */
+.mobile-nav{
+  position:fixed;
+  inset:0;
+  z-index:190;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+  padding:110px var(--pad) 60px;
+  background:var(--bg-soft);
+  transform:translateY(-100%);
+  transition:transform .8s var(--ease);
+  overflow-y:auto;
+}
+body.menu-open .mobile-nav{transform:none}
+.mobile-nav__link{
+  font-family:var(--ff-display);
+  font-size:clamp(2rem,9vw,3.4rem);
+  font-weight:600;
+  letter-spacing:-.02em;
+  padding-block:10px;
+  border-bottom:1px solid var(--line);
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .6s var(--ease), transform .6s var(--ease), color .3s ease;
+}
+body.menu-open .mobile-nav__link{opacity:1;transform:none}
+.mobile-nav__link:hover,.mobile-nav__link:active{color:var(--accent)}
+.mobile-nav__footer{
+  margin-top:44px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:14px;
+  color:var(--muted);
+  opacity:0;
+  transition:opacity .6s ease .35s;
+}
+body.menu-open .mobile-nav__footer{opacity:1}
+.mobile-nav__footer a:hover{color:var(--accent)}
+
+/* ============================================================
+   7. HERO — СВЕТЛЫЙ, ВОЗДУШНЫЙ
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding:150px 0 90px;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-20%;right:-10%;
+  width:min(720px,70vw);
+  aspect-ratio:1;
+  background:radial-gradient(circle,rgba(196,58,58,.045),transparent 68%);
+  pointer-events:none;
+}
+
+.hero__inner{
+  position:relative;
+  z-index:2;
+  width:100%;
+  display:grid;
+  grid-template-columns:1.02fr .82fr;
+  gap:clamp(36px,5vw,86px);
+  align-items:center;
+}
+
+.hero__title{
+  font-family:var(--ff-display);
+  font-weight:600;
+  font-size:clamp(2.9rem,8.4vw,7.6rem);
+  line-height:.94;
+  letter-spacing:-.035em;
+  margin-top:26px;
+}
+.hero__title em{
+  font-style:italic;
+  font-weight:400;
+  color:var(--accent);
+}
+
+.line{
+  display:block;
+  overflow:hidden;
+  padding-bottom:.08em;
+  margin-bottom:-.08em;
+}
+.line > span{
+  display:block;
+  transform:translateY(112%);
+  transition:transform 1.15s var(--ease);
+  transition-delay:var(--d,0ms);
+}
+body.is-loaded .line > span{transform:none}
+
+.hero__text{
+  margin-top:30px;
+  max-width:42ch;
+  color:var(--muted);
+  font-size:clamp(.95rem,1.15vw,1.06rem);
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .9s var(--ease) .55s, transform .9s var(--ease) .55s;
+}
+body.is-loaded .hero__text{opacity:1;transform:none}
+
+.hero__actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:16px;
+  margin-top:40px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .9s var(--ease) .7s, transform .9s var(--ease) .7s;
+}
+body.is-loaded .hero__actions{opacity:1;transform:none}
+
+.hero__stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(24px,4vw,54px);
+  margin-top:clamp(44px,6vw,68px);
+  padding-top:34px;
+  border-top:1px solid var(--line);
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .9s var(--ease) .85s, transform .9s var(--ease) .85s;
+}
+body.is-loaded .hero__stats{opacity:1;transform:none}
+.stat__num{
+  font-family:var(--ff-display);
+  font-size:clamp(1.6rem,2.6vw,2.3rem);
+  font-weight:600;
+  line-height:1;
+  letter-spacing:-.02em;
+}
+.stat__num sup{font-size:.5em;color:var(--accent);top:-.7em;position:relative}
+.stat__label{
+  margin-top:8px;
+  font-size:10.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* Hero media */
+.hero__media{
+  position:relative;
+  aspect-ratio:4/5;
+  opacity:0;
+  transform:translateY(40px) scale(.97);
+  transition:opacity 1.2s var(--ease) .35s, transform 1.2s var(--ease) .35s;
+}
+body.is-loaded .hero__media{opacity:1;transform:none}
+.hero__media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  background:var(--surface-2);
+  border-radius:3px;
+}
+.hero__media::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:3px;
+  box-shadow:inset 0 0 0 1px rgba(31,29,26,.06);
+  pointer-events:none;
+}
+.hero__badge{
+  position:absolute;
+  left:-14px;bottom:34px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 22px;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--line-strong);
+  border-radius:2px;
+  box-shadow:0 8px 30px rgba(31,29,26,.06);
+  animation:float 5.5s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+.hero__badge .rating{
+  font-family:var(--ff-display);
+  font-size:26px;
+  font-weight:600;
+  color:var(--accent);
+  line-height:1;
+}
+.hero__badge .meta{
+  font-size:10.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+/* Scroll hint */
+.scroll-hint{
+  position:absolute;
+  left:var(--pad);
+  bottom:30px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:10px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--muted);
+  z-index:3;
+}
+.scroll-hint__line{
+  width:52px;height:1px;
+  background:var(--line-strong);
+  position:relative;
+  overflow:hidden;
+}
+.scroll-hint__line::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--accent);
+  animation:scrollLine 2.2s var(--ease) infinite;
+}
+@keyframes scrollLine{
+  0%{transform:translateX(-100%)}
+  60%,100%{transform:translateX(100%)}
+}
+
+/* ============================================================
+   8. MARQUEE — ЛЁГКАЯ
+   ============================================================ */
+.marquee{
+  overflow:hidden;
+  padding:26px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:var(--bg-soft);
+  -webkit-user-select:none;
+  user-select:none;
+}
+.marquee__inner{
+  display:flex;
+  width:max-content;
+  animation:marquee 42s linear infinite;
+}
+.marquee:hover .marquee__inner{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee__group{
+  display:flex;
+  align-items:center;
+  gap:clamp(28px,4vw,58px);
+  padding-right:clamp(28px,4vw,58px);
+}
+.marquee__item{
+  display:flex;
+  align-items:center;
+  gap:clamp(28px,4vw,58px);
+  font-family:var(--ff-display);
+  font-size:clamp(1.05rem,1.9vw,1.6rem);
+  font-style:italic;
+  font-weight:400;
+  color:var(--muted);
+  white-space:nowrap;
+  letter-spacing:.01em;
+}
+.marquee__item::after{
+  content:'';
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:.75;
+  flex-shrink:0;
+}
+
+/* ============================================================
+   9. ABOUT — СВЕТЛЫЙ БЛОК
+   ============================================================ */
+.about__grid{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:clamp(40px,6vw,96px);
+  align-items:center;
+}
+.about__media{
+  position:relative;
+  aspect-ratio:4/5;
+}
+.about__media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  background:var(--surface-2);
+  border-radius:3px;
+}
+.about__tag{
+  position:absolute;
+  right:-18px;top:34px;
+  padding:14px 20px;
+  background:var(--accent);
+  color:#fff;
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  border-radius:2px;
+}
+
+.about__content p{
+  margin-top:24px;
+  color:var(--muted);
+  max-width:52ch;
+}
+.about__content p strong{color:var(--text);font-weight:500}
+
+.features{
+  display:grid;
+  gap:0;
+  margin-top:40px;
+  border-top:1px solid var(--line);
+}
+.features li{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14.5px;
+  letter-spacing:.01em;
+}
+.features li svg{
+  flex-shrink:0;
+  width:16px;height:16px;
+  color:var(--accent);
+}
+
+/* ============================================================
+   10. SERVICES — ВОЗДУШНАЯ СЕТКА
+   ============================================================ */
+.services{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.service{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:270px;
+  padding:clamp(26px,3vw,42px);
+  background:var(--surface);
+  transition:background .55s var(--ease);
+  overflow:hidden;
+}
+.service::before{
+  content:'';
+  position:absolute;
+  left:0;top:0;
+  width:100%;height:2px;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .6s var(--ease);
+}
+.service:hover{background:var(--surface-2)}
+.service:hover::before{transform:scaleX(1)}
+
+.service__num{
+  font-size:10.5px;
+  letter-spacing:.24em;
+  color:var(--muted);
+  transition:color .45s ease;
+}
+.service:hover .service__num{color:var(--accent)}
+
+.service__title{
+  font-family:var(--ff-display);
+  font-size:clamp(1.3rem,2vw,1.65rem);
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:-.015em;
+  margin-top:26px;
+}
+.service__desc{
+  margin-top:12px;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.6;
+  max-width:34ch;
+}
+.service__price{
+  margin-top:auto;
+  padding-top:28px;
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  font-family:var(--ff-display);
+  font-size:clamp(1.15rem,1.7vw,1.45rem);
+  font-weight:600;
+  color:var(--accent);
+}
+.service__price small{
+  font-family:var(--ff-body);
+  font-size:10.5px;
+  font-weight:400;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* ============================================================
+   11. LOCATIONS — КАРТОЧКИ
+   ============================================================ */
+.locations{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(16px,2.4vw,28px);
+}
+.location{
+  display:flex;
+  flex-direction:column;
+  padding:clamp(24px,2.8vw,36px);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:3px;
+  transition:border-color .5s var(--ease), transform .5s var(--ease), background .5s var(--ease);
+}
+.location:hover{
+  border-color:rgba(196,58,58,.3);
+  background:var(--surface-2);
+  transform:translateY(-4px);
+}
+.location__name{
+  font-family:var(--ff-display);
+  font-size:clamp(1.15rem,1.6vw,1.35rem);
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+.location__address{
+  margin-top:10px;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.6;
+  flex:1;
+}
+.location__phone{
+  display:inline-block;
+  margin-top:20px;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.02em;
+  transition:color .3s ease;
+}
+.location__phone:hover{color:var(--text)}
+.location__hours{
+  margin-top:10px;
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* ============================================================
+   12. MASTERS — ЛЁГКИЕ ФОТО
+   ============================================================ */
+.masters{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(16px,2.4vw,32px);
+}
+.master{position:relative}
+.master__media{
+  position:relative;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:var(--surface-2);
+  border-radius:3px;
+}
+.master__media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:grayscale(.3) contrast(1.02);
+  transform:scale(1.02);
+  transition:filter .7s var(--ease), transform .9s var(--ease);
+}
+.master:hover .master__media img{
+  filter:grayscale(0) contrast(1);
+  transform:scale(1.06);
+}
+.master__media::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(31,29,26,.12),transparent 55%);
+  opacity:0;
+  transition:opacity .6s var(--ease);
+}
+.master:hover .master__media::after{opacity:1}
+
+.master__socials{
+  position:absolute;
+  right:16px;bottom:16px;
+  display:flex;
+  gap:8px;
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .5s var(--ease) .05s, transform .5s var(--ease) .05s;
+  z-index:2;
+}
+.master:hover .master__socials{opacity:1;transform:none}
+.master__socials a{
+  display:grid;
+  place-items:center;
+  width:38px;height:38px;
+  border-radius:50%;
+  background:rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--line-strong);
+  transition:background .35s ease, color .35s ease, border-color .35s ease;
+}
+.master__socials a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.master__socials svg{width:15px;height:15px}
+
+.master__name{
+  font-family:var(--ff-display);
+  font-size:clamp(1.15rem,1.6vw,1.4rem);
+  font-weight:600;
+  letter-spacing:-.01em;
+  margin-top:22px;
+}
+.master__role{
+  margin-top:6px;
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.master__exp{
+  margin-top:10px;
+  font-size:13.5px;
+  color:var(--muted);
+}
+
+/* ============================================================
+   13. GALLERY — СВЕТЛАЯ СЕТКА
+   ============================================================ */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:clamp(150px,18vw,225px);
+  gap:clamp(10px,1.4vw,16px);
+}
+.gallery figure{
+  position:relative;
+  overflow:hidden;
+  background:var(--surface-2);
+  border-radius:3px;
+}
+.gallery figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery figure:nth-child(2){grid-column:span 2}
+.gallery figure:nth-child(3){grid-column:span 1}
+.gallery figure:nth-child(4){grid-column:span 1}
+.gallery figure:nth-child(5){grid-column:span 2}
+.gallery figure:nth-child(6){grid-column:span 2}
+
+.gallery img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transform:scale(1.01);
+  transition:transform 1s var(--ease), filter .6s ease;
+  filter:brightness(.96) saturate(.95);
+}
+.gallery figure:hover img{
+  transform:scale(1.07);
+  filter:brightness(1) saturate(1);
+}
+.gallery figure::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  box-shadow:inset 0 0 0 1px rgba(31,29,26,.05);
+  pointer-events:none;
+}
+
+/* ============================================================
+   14. TESTIMONIALS — ВОЗДУШНЫЕ КАРТОЧКИ
+   ============================================================ */
+.quotes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(16px,2vw,24px);
+}
+.quote{
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  padding:clamp(26px,3vw,40px);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:3px;
+  transition:border-color .5s var(--ease), transform .5s var(--ease), background .5s var(--ease);
+}
+.quote:hover{
+  border-color:rgba(196,58,58,.3);
+  background:var(--surface-2);
+  transform:translateY(-4px);
+}
+.quote__stars{
+  display:flex;
+  gap:4px;
+  color:var(--accent);
+}
+.quote__stars svg{width:13px;height:13px}
+.quote__text{
+  font-size:15px;
+  line-height:1.72;
+  color:rgba(31,29,26,.82);
+}
+.quote__author{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:auto;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+}
+.quote__avatar{
+  display:grid;
+  place-items:center;
+  width:42px;height:42px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.05em;
+}
+.quote__name{font-size:14px;font-weight:500}
+.quote__meta{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+
+/* ============================================================
+   15. BOOKING — СВЕТЛАЯ ФОРМА
+   ============================================================ */
+.booking{
+  position:relative;
+  background:var(--bg-soft);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.booking::before{
+  content:'';
+  position:absolute;
+  left:-10%;bottom:-40%;
+  width:min(680px,80vw);
+  aspect-ratio:1;
+  background:radial-gradient(circle,rgba(196,58,58,.05),transparent 70%);
+  pointer-events:none;
+}
+.booking__grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:clamp(44px,6vw,100px);
+  align-items:start;
+}
+
+.contact-list{
+  display:grid;
+  gap:0;
+  margin-top:44px;
+  border-top:1px solid var(--line);
+}
+.contact-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:18px;
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+}
+.contact-list svg{
+  flex-shrink:0;
+  width:17px;height:17px;
+  margin-top:4px;
+  color:var(--accent);
+}
+.contact-list dt{
+  font-size:10.5px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.contact-list dd{font-size:15px;line-height:1.5}
+.contact-list a:hover{color:var(--accent)}
+
+/* Form */
+.form{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px 22px;
+  padding:clamp(28px,3.4vw,44px);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:3px;
+}
+.field{position:relative;display:flex;flex-direction:column;gap:8px}
+.field--full{grid-column:1/-1}
+.field label{
+  font-size:10.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:color .35s ease;
+}
+.field input,
+.field select{
+  width:100%;
+  padding:12px 2px;
+  border:0;
+  border-bottom:1px solid var(--line-strong);
+  border-radius:0;
+  background:transparent;
+  font-size:15px;
+  color:var(--text);
+  outline:none;
+  transition:border-color .4s ease;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.field input::placeholder{color:rgba(138,133,126,.6)}
+.field input:focus,
+.field select:focus{border-bottom-color:var(--accent)}
+.field:focus-within label{color:var(--accent)}
+
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c43a3a' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 4px center;
+  padding-right:26px;
+  cursor:pointer;
+}
+.field select option{background:var(--surface);color:var(--text)}
+
+.form .btn{grid-column:1/-1;width:100%;margin-top:8px}
+.form__note{
+  grid-column:1/-1;
+  font-size:11.5px;
+  line-height:1.6;
+  color:var(--muted);
+}
+.form__note a{color:var(--accent);border-bottom:1px solid currentColor}
+
+.form-success{
+  grid-column:1/-1;
+  display:none;
+  align-items:center;
+  gap:12px;
+  padding:16px 20px;
+  background:var(--accent-soft);
+  border:1px solid rgba(196,58,58,.25);
+  border-radius:3px;
+  font-size:14px;
+  color:var(--accent);
+}
+.form-success.is-visible{display:flex}
+.form-success svg{width:18px;height:18px;flex-shrink:0}
+
+/* ============================================================
+   16. FOOTER — СВЕТЛЫЙ
+   ============================================================ */
+.footer{
+  padding:clamp(64px,8vw,100px) 0 0;
+  background:var(--bg);
+}
+.footer__top{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:clamp(32px,4vw,60px);
+  padding-bottom:clamp(48px,6vw,72px);
+}
+.footer__brand p{
+  margin-top:22px;
+  max-width:32ch;
+  color:var(--muted);
+  font-size:14px;
+}
+.footer__col h4{
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+.footer__col ul{display:grid;gap:13px}
+.footer__col a{
+  font-size:14.5px;
+  color:rgba(31,29,26,.78);
+  transition:color .3s ease;
+}
+.footer__col a:hover{color:var(--accent)}
+
+.footer__bottom{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:26px 0;
+  border-top:1px solid var(--line);
+  font-size:12.5px;
+  color:var(--muted);
+}
+.footer__bottom a:hover{color:var(--accent)}
+
+.socials{display:flex;gap:10px}
+.socials a{
+  display:grid;
+  place-items:center;
+  width:40px;height:40px;
+  border-radius:50%;
+  border:1px solid var(--line-strong);
+  transition:background .35s ease, color .35s ease, border-color .35s ease, transform .35s ease;
+}
+.socials a:hover{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+  transform:translateY(-3px);
+}
+.socials svg{width:16px;height:16px}
+
+/* ============================================================
+   17. SCROLL REVEAL
+   ============================================================ */
+html.js [data-reveal]{
+  opacity:0;
+  transform:translateY(34px);
+  transition:opacity 1s var(--ease), transform 1s var(--ease);
+  transition-delay:var(--d,0ms);
+}
+html.js [data-reveal].is-visible{opacity:1;transform:none}
+
+/* ============================================================
+   18. RESPONSIVE
+   ============================================================ */
+@media (max-width:1100px){
+  .hero__inner{grid-template-columns:1fr;gap:56px}
+  .hero__media{max-width:440px;aspect-ratio:3/4;margin-inline:auto;width:100%}
+  .hero__badge{left:auto;right:14px;bottom:14px}
+  .about__grid{grid-template-columns:1fr;gap:48px}
+  .about__media{max-width:460px;width:100%}
+  .about__tag{right:14px;top:14px}
+  .booking__grid{grid-template-columns:1fr;gap:52px}
+  .footer__top{grid-template-columns:1fr 1fr}
+  .footer__brand{grid-column:1/-1}
+  .scroll-hint{display:none}
+  .locations{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (max-width:900px){
+  .nav{display:none}
+  .header__actions .btn{display:none}
+  .burger{display:block}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .masters{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery figure:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .gallery figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .locations{grid-template-columns:1fr}
+}
+
+@media (max-width:640px){
+  .hero{padding-top:126px;padding-bottom:64px}
+  .hero__stats{gap:26px 34px}
+  .hero__actions .btn{width:100%}
+  .services{grid-template-columns:1fr}
+  .service{min-height:auto}
+  .masters{grid-template-columns:1fr}
+  .master__media{aspect-ratio:4/5}
+  .form{grid-template-columns:1fr}
+  .footer__top{grid-template-columns:1fr}
+  .footer__bottom{flex-direction:column;align-items:flex-start}
+  .marquee{padding:20px 0}
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  html.js [data-reveal]{opacity:1;transform:none}
+  .line > span{transform:none !important}
+}
+
+:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+  border-radius:2px;
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== PRELOADER ==================== -->
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__logo"><span>ЧИО ЧИО</span></div>
+  <div class="preloader__bar"></div>
+</div>
+
+<!-- ==================== CURSOR ==================== -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- ==================== HEADER ==================== -->
+<header class="header" id="header">
+  <a href="#" class="logo" aria-label="ЧИО ЧИО — на главную">ЧИО ЧИО</a>
+
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="#services" class="nav__link">Услуги</a>
+    <a href="#locations" class="nav__link">Филиалы</a>
+    <a href="#masters"  class="nav__link">Мастера</a>
+    <a href="#gallery"  class="nav__link">Галерея</a>
+    <a href="#quotes"   class="nav__link">Отзывы</a>
+    <a href="#booking"  class="nav__link">Контакты</a>
+  </nav>
+
+  <div class="header__actions">
+    <a href="#booking" class="btn btn--sm"><span>Записаться</span></a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ==================== MOBILE NAV ==================== -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
+  <a href="#services" class="mobile-nav__link">Услуги</a>
+  <a href="#locations" class="mobile-nav__link">Филиалы</a>
+  <a href="#masters"  class="mobile-nav__link">Мастера</a>
+  <a href="#gallery"  class="mobile-nav__link">Галерея</a>
+  <a href="#quotes"   class="mobile-nav__link">Отзывы</a>
+  <a href="#booking"  class="mobile-nav__link">Контакты</a>
+
+  <div class="mobile-nav__footer">
+    <a href="tel:+79106340000">+7 (910) 634-00-00</a>
+    <a href="mailto:hello@chio-chio.ru">hello@chio-chio.ru</a>
+    <span>Рязань, Театральная площадь, 4</span>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="container hero__inner">
+
+      <div class="hero__content">
+        <span class="eyebrow">Японская парикмахерская · Рязань</span>
+
+        <h1 class="hero__title">
+          <span class="line"><span style="--d:120ms">Точность</span></span>
+          <span class="line"><span style="--d:240ms"><em>в каждой</em></span></span>
+          <span class="line"><span style="--d:360ms">детали</span></span>
+        </h1>
+
+        <p class="hero__text">
+          ЧИО ЧИО — это экспресс-формат, рождённый в Японии. Быстрая стрижка
+          без потери качества: от 15 минут, от 450 ₽. Пять филиалов в Рязани,
+          удобная запись и мастера, которые слышат.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#booking" class="btn btn--filled">
+            <span>Записаться онлайн</span>
+            <svg class="arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#services" class="btn"><span>Цены и услуги</span></a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <div class="stat__num" data-count="5">0</div>
+            <div class="stat__label">филиалов в Рязани</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-count="450">0</div>
+            <div class="stat__label">₽ — стрижка от</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-count="4.7" data-decimal="1">0</div>
+            <div class="stat__label">рейтинг</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-count="167">0</div>
+            <div class="stat__label">отзывов</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <img
+          src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80"
+          alt="Мастер парикмахерской ЧИО ЧИО за работой"
+          width="800" height="1000" fetchpriority="high">
+        <div class="hero__badge">
+          <div class="rating">4.7</div>
+          <div class="meta">167 отзывов<br>Яндекс · 2ГИС</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span class="scroll-hint__line"></span>
+      <span>Листайте</span>
+    </div>
+  </section>
+
+  <!-- ==================== MARQUEE ==================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__inner">
+      <div class="marquee__group">
+        <span class="marquee__item">Стрижка от 15 минут</span>
+        <span class="marquee__item">Стрижки от 450 ₽</span>
+        <span class="marquee__item">Окрашивание</span>
+        <span class="marquee__item">Коррекция бровей</span>
+        <span class="marquee__item">Стрижка бороды</span>
+        <span class="marquee__item">Экспресс-уход</span>
+      </div>
+      <div class="marquee__group">
+        <span class="marquee__item">Стрижка от 15 минут</span>
+        <span class="marquee__item">Стрижки от 450 ₽</span>
+        <span class="marquee__item">Окрашивание</span>
+        <span class="marquee__item">Коррекция бровей</span>
+        <span class="marquee__item">Стрижка бороды</span>
+        <span class="marquee__item">Экспресс-уход</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="section" id="about">
+    <div class="container about__grid">
+
+      <div class="about__media" data-reveal>
+        <img
+          src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80"
+          alt="Интерьер парикмахерской ЧИО ЧИО"
+          loading="lazy" width="720" height="900">
+        <div class="about__tag">Chio Chio</div>
+      </div>
+
+      <div class="about__content">
+        <span class="eyebrow" data-reveal>О сети</span>
+        <h2 class="section-title" data-reveal style="--d:80ms">
+          Японский подход<br><em>к скорости</em>
+        </h2>
+
+        <p data-reveal style="--d:160ms">
+          ЧИО ЧИО — это сеть экспресс-парикмахерских, впервые появившаяся
+          в Японии и распространившаяся по миру. Главные принципы — высокая
+          скорость и доступная стоимость без компромиссов в качестве.
+        </p>
+        <p data-reveal style="--d:220ms">
+          <strong>Эргономичные рабочие места, отточенные движения мастера,
+          стерилизация в три этапа.</strong> Всё подчинено одному: вы приходите,
+          получаете точную стрижку и уходите с хорошим настроением — быстро
+          и по разумной цене.
+        </p>
+
+        <ul class="features" data-reveal style="--d:300ms">
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Стрижка от 15 минут — без спешки и суеты
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            3 этапа стерилизации инструментов
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Система лояльности: копите баллы, получайте бесплатные стрижки
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Льготные стрижки и удобная запись
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES ==================== -->
+  <section class="section" id="services">
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Услуги</span>
+          <h2 class="section-title" data-reveal style="--d:80ms">Цены<em> и услуги</em></h2>
+        </div>
+        <p class="section-sub" data-reveal style="--d:160ms">
+          Прозрачные цены без скрытых доплат. Стоимость может варьироваться
+          в зависимости от филиала и категории мастера.
+        </p>
+      </div>
+
+      <div class="services">
+
+        <article class="service" data-reveal>
+          <span class="service__num">01</span>
+          <h3 class="service__title">Стрижка</h3>
+          <p class="service__desc">Женская, мужская, детская. Точная форма, лёгкая укладка, от 15 минут.</p>
+          <div class="service__price">от 450 ₽ <small>· 30 мин</small></div>
+        </article>
+
+        <article class="service" data-reveal style="--d:70ms">
+          <span class="service__num">02</span>
+          <h3 class="service__title">Стрижка бороды и усов</h3>
+          <p class="service__desc">Коррекция формы, чёткие линии, уход. Быстро и аккуратно.</p>
+          <div class="service__price">от 400 ₽ <small>· 20 мин</small></div>
+        </article>
+
+        <article class="service" data-reveal style="--d:140ms">
+          <span class="service__num">03</span>
+          <h3 class="service__title">Коррекция бровей</h3>
+          <p class="service__desc">Форма, которая подходит именно вам. Воском или пинцетом.</p>
+          <div class="service__price">от 400 ₽ <small>· 20 мин</small></div>
+        </article>
+
+        <article class="service" data-reveal style="--d:210ms">
+          <span class="service__num">04</span>
+          <h3 class="service__title">Окрашивание бровей</h3>
+          <p class="service__desc">Краской или хной. Естественный оттенок, держится до 3 недель.</p>
+          <div class="service__price">от 350 ₽ <small>· 20 мин</small></div>
+        </article>
+
+        <article class="service" data-reveal style="--d:280ms">
+          <span class="service__num">05</span>
+          <h3 class="service__title">Окрашивание волос</h3>
+          <p class="service__desc">От экспресс-тонирования до сложного блонда. Подберём уход.</p>
+          <div class="service__price">от 1 200 ₽ <small>· от 60 мин</small></div>
+        </article>
+
+        <article class="service" data-reveal style="--d:350ms">
+          <span class="service__num">06</span>
+          <h3 class="service__title">Укладка и уход</h3>
+          <p class="service__desc">Мытьё, маска, укладка. Всё, чтобы волосы выглядели живыми.</p>
+          <div class="service__price">от 300 ₽ <small>· 20 мин</small></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCATIONS ==================== -->
+  <section class="section" id="locations">
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Филиалы</span>
+          <h2 class="section-title" data-reveal style="--d:80ms">Пять адресов <em>в Рязани</em></h2>
+        </div>
+        <p class="section-sub" data-reveal style="--d:160ms">
+          Выберите ближайший филиал — или позвоните, чтобы уточнить
+          свободное время.
+        </p>
+      </div>
+
+      <div class="locations">
+
+        <article class="location" data-reveal>
+          <h3 class="location__name">Театральная площадь</h3>
+          <p class="location__address">Театральная площадь, 4<br>Рязань</p>
+          <a href="tel:+79106340000" class="location__phone">+7 (910) 634-00-00</a>
+          <div class="location__hours">Ежедневно · 09:00–21:00</div>
+        </article>
+
+        <article class="location" data-reveal style="--d:70ms">
+          <h3 class="location__name">Первомайский проспект</h3>
+          <p class="location__address">Первомайский проспект, 66<br>Рязань, 2 этаж</p>
+          <a href="tel:+79105770000" class="location__phone">+7 (910) 577-00-00</a>
+          <div class="location__hours">Ежедневно · 08:00–21:00</div>
+        </article>
+
+        <article class="location" data-reveal style="--d:140ms">
+          <h3 class="location__name">Вокзальная улица</h3>
+          <p class="location__address">Вокзальная улица, 26<br>Рязань</p>
+          <a href="tel:+79311780688" class="location__phone">+7 (931) 178-06-88</a>
+          <div class="location__hours">Круглосуточно</div>
+        </article>
+
+        <article class="location" data-reveal style="--d:210ms">
+          <h3 class="location__name">Улица Типанова</h3>
+          <p class="location__address">Улица Типанова, 2<br>Рязань, 1 этаж</p>
+          <a href="tel:+79206311201" class="location__phone">+7 (920) 631-12-01</a>
+          <div class="location__hours">Ежедневно · 09:00–21:00</div>
+        </article>
+
+        <article class="location" data-reveal style="--d:280ms">
+          <h3 class="location__name">Новосёлов</h3>
+          <p class="location__address">Улица Новосёлов, 51<br>Рязань, район Песочня</p>
+          <a href="tel:+79106340000" class="location__phone">+7 (910) 634-00-00</a>
+          <div class="location__hours">Ежедневно · 09:00–21:00</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MASTERS ==================== -->
+  <section class="section" id="masters">
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Команда</span>
+          <h2 class="section-title" data-reveal style="--d:80ms">Мастера, <em>которым доверяют</em></h2>
+        </div>
+        <p class="section-sub" data-reveal style="--d:160ms">
+          В ЧИО ЧИО работают парикмахеры-универсалы и специалисты по бровям.
+          Каждый проходит обучение стандартам сети.
+        </p>
+      </div>
+
+      <div class="masters">
+
+        <article class="master" data-reveal>
+          <div class="master__media">
+            <img src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?auto=format&fit=crop&w=700&q=80"
+                 alt="Марина — парикмахер-универсал" loading="lazy" width="700" height="933">
+            <div class="master__socials">
+              <a href="#" aria-label="Записаться к Марине"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></a>
+            </div>
+          </div>
+          <h3 class="master__name">Марина</h3>
+          <div class="master__role">Парикмахер-универсал</div>
+          <p class="master__exp">Театральная площадь · стрижки, борода</p>
+        </article>
+
+        <article class="master" data-reveal style="--d:100ms">
+          <div class="master__media">
+            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=80"
+                 alt="Евгения — парикмахер-универсал" loading="lazy" width="700" height="933">
+            <div class="master__socials">
+              <a href="#" aria-label="Записаться к Евгении"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></a>
+            </div>
+          </div>
+          <h3 class="master__name">Евгения</h3>
+          <div class="master__role">Парикмахер-универсал</div>
+          <p class="master__exp">Театральная площадь · стрижки, брови</p>
+        </article>
+
+        <article class="master" data-reveal style="--d:200ms">
+          <div class="master__media">
+            <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=700&q=80"
+                 alt="Галина — парикмахер-специалист" loading="lazy" width="700" height="933">
+            <div class="master__socials">
+              <a href="#" aria-label="Записаться к Галине"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></a>
+            </div>
+          </div>
+          <h3 class="master__name">Галина</h3>
+          <div class="master__role">Парикмахер-специалист</div>
+          <p class="master__exp">Театральная площадь · стрижки, брови</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALLERY ==================== -->
+  <section class="section" id="gallery">
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Галерея</span>
+          <h2 class="section-title" data-reveal style="--d:80ms">Работы <em>и атмосфера</em></h2>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <figure data-reveal><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1000&q=80" alt="Стрижка в ЧИО ЧИО" loading="lazy"></figure>
+        <figure data-reveal style="--d:80ms"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=80" alt="Процесс стрижки" loading="lazy"></figure>
+        <figure data-reveal style="--d:140ms"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=700&q=80" alt="Мастер за работой" loading="lazy"></figure>
+        <figure data-reveal style="--d:200ms"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80" alt="Укладка волос" loading="lazy"></figure>
+        <figure data-reveal style="--d:260ms"><img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1000&q=80" alt="Результат стрижки" loading="lazy"></figure>
+        <figure data-reveal style="--d:320ms"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=80" alt="Интерьер парикмахерской" loading="lazy"></figure>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="section" id="quotes">
+    <div class="container">
+
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Отзывы</span>
+          <h2 class="section-title" data-reveal style="--d:80ms">Что говорят <em>клиенты</em></h2>
+        </div>
+      </div>
+
+      <div class="quotes">
+
+        <article class="quote" data-reveal>
+          <div class="quote__stars" aria-label="5 из 5">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+          </div>
+          <p class="quote__text">
+            «Мне понравилась работа Евгении! Делали стрижку, мне вначале
+            показалось коротковато, но интересно, потом на работе получила
+            много комплиментов. Стрижка лежит отлично даже на следующий день.
+            Очень довольна и рекомендую!»
+          </p>
+          <div class="quote__author">
+            <div class="quote__avatar">Л</div>
+            <div>
+              <div class="quote__name">Людмила</div>
+              <div class="quote__meta">DIKIDI</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="quote" data-reveal style="--d:100ms">
+          <div class="quote__stars" aria-label="5 из 5">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+          </div>
+          <p class="quote__text">
+            «Отличные мастера! В первый раз пришла, потому что ситуация была
+            экстренная — нужно было смыть синюю краску и сделать блонд.
+            Записали через полчаса после звонка и сделали просто шикарно.
+            Второй раз пришла уже стричься — тоже замечательно.»
+          </p>
+          <div class="quote__author">
+            <div class="quote__avatar">ПМ</div>
+            <div>
+              <div class="quote__name">Полина М.</div>
+              <div class="quote__meta">Яндекс Карты</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="quote" data-reveal style="--d:200ms">
+          <div class="quote__stars" aria-label="5 из 5">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.5 4 1.6-7.4L1.5 9.6 9 8.9 12 2z"/></svg>
+          </div>
+          <p class="quote__text">
+            «Быстрое обслуживание и приятная рабочая обстановка. Быстро,
+            мастер с опытом. Подстригли как хотелось. Недорого.»
+          </p>
+          <div class="quote__author">
+            <div class="quote__avatar">В</div>
+            <div>
+              <div class="quote__name">Вадим</div>
+              <div class="quote__meta">Т-Банк Отзывы</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BOOKING ==================== -->
+  <section class="section booking" id="booking">
+    <div class="container booking__grid">
+
+      <div>
+        <span class="eyebrow" data-reveal>Запись</span>
+        <h2 class="section-title" data-reveal style="--d:80ms">
+          Запишитесь<br><em>за 2 минуты</em>
+        </h2>
+        <p class="section-sub" data-reveal style="--d:160ms">
+          Оставьте заявку — администратор перезвонит и подберёт удобный
+          филиал и время.
+        </p>
+
+        <ul class="contact-list" data-reveal style="--d:240ms">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/></svg>
+            <div>
+              <dt>Главный филиал</dt>
+              <dd>Рязань, Театральная площадь, 4</dd>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a12 12 0 006 6L15 14l5 2v3a2 2 0 01-2.2 2A17 17 0 013 6.2 2 2 0 015 4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <div>
+              <dt>Телефон</dt>
+              <dd><a href="tel:+79106340000">+7 (910) 634-00-00</a></dd>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5.2l3.2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div>
+              <dt>Часы работы</dt>
+              <dd>Ежедневно · 09:00 — 21:00<br>(Вокзальная — круглосуточно)</dd>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <form class="form" id="bookingForm" novalidate data-reveal style="--d:120ms">
+        <div class="field">
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+        </div>
+
+        <div class="field field--full">
+          <label for="service">Услуга</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Выберите услугу</option>
+            <option>Стрижка — от 450 ₽</option>
+            <option>Стрижка бороды и усов — от 400 ₽</option>
+            <option>Коррекция бровей — от 400 ₽</option>
+            <option>Окрашивание бровей — от 350 ₽</option>
+            <option>Окрашивание волос — от 1 200 ₽</option>
+            <option>Укладка и уход — от 300 ₽</option>
+          </select>
+        </div>
+
+        <div class="field field--full">
+          <label for="location">Филиал</label>
+          <select id="location" name="location">
+            <option value="" disabled selected>Выберите филиал</option>
+            <option>Театральная площадь, 4</option>
+            <option>Первомайский проспект, 66</option>
+            <option>Вокзальная улица, 26</option>
+            <option>Улица Типанова, 2</option>
+            <option>Улица Новосёлов, 51</option>
+          </select>
+        </div>
+
+        <div class="field field--full">
+          <label for="date">Желаемая дата</label>
+          <input type="date" id="date" name="date">
+        </div>
+
+        <button type="submit" class="btn btn--filled">
+          <span>Отправить заявку</span>
+          <svg class="arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="form-success" id="formSuccess" role="status">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Заявка отправлена! Мы перезвоним в ближайшее время.</span>
+        </div>
+
+        <p class="form__note">
+          Нажимая кнопку, вы соглашаетесь с
+          <a href="#">политикой конфиденциальности</a>.
+        </p>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#" class="logo">ЧИО ЧИО</a>
+        <p>
+          Сеть японских экспресс-парикмахерских в Рязани. Быстрые стрижки,
+          доступные цены и пять удобных филиалов. Стрижки от 450 ₽.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#services">Стрижка</a></li>
+          <li><a href="#services">Стрижка бороды</a></li>
+          <li><a href="#services">Коррекция бровей</a></li>
+          <li><a href="#services">Окрашивание</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Сеть</h4>
+        <ul>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#locations">Филиалы</a></li>
+          <li><a href="#masters">Мастера</a></li>
+          <li><a href="#quotes">Отзывы</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+79106340000">+7 (910) 634-00-00</a></li>
+          <li><a href="mailto:hello@chio-chio.ru">hello@chio-chio.ru</a></li>
+          <li><a href="#booking">Записаться онлайн</a></li>
+        </ul>
+        <div class="socials" style="margin-top:22px">
+          <a href="#" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h3c.4 3 2 5.5 3.5 6.5V7h3v4c1.5-1 2.6-2.4 3-4h3c-.5 2.4-1.7 4.2-3 5.2 1.4 1 2.7 2.9 3.3 4.8h-3.2c-.5-1.4-1.4-2.6-2.6-3.3H13v3.3H9.5C6 17.5 4 12.5 4 7z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none"><path d="M21 4L3 11l5 2 2 5 3-3 4 3 4-14z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2025 ЧИО ЧИО. Все права защищены.</span>
+      <span><a href="#">Политика конфиденциальности</a> · <a href="#">Публичная оферта</a></span>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const body = document.body;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 1. PRELOADER ---------- */
+  const preloader = document.querySelector('.preloader');
+  const reveal = () => {
+    body.classList.add('is-loaded');
+    if (preloader) {
+      preloader.classList.add('is-done');
+      setTimeout(() => preloader.remove(), 1200);
+    }
+  };
+  window.addEventListener('load', () => setTimeout(reveal, 550));
+  setTimeout(() => { if (!body.classList.contains('is-loaded')) reveal(); }, 3200);
+
+  /* ---------- 2. HEADER ---------- */
+  const header = document.getElementById('header');
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function onScroll() {
+    const y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 40);
+    if (y > 260 && y > lastY && !body.classList.contains('menu-open')) {
+      header.classList.add('is-hidden');
+    } else {
+      header.classList.remove('is-hidden');
+    }
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* ---------- 3. MOBILE MENU ---------- */
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileLinks = mobileNav.querySelectorAll('a');
+
+  function setMenu(open) {
+    body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    body.style.overflow = open ? 'hidden' : '';
+    mobileLinks.forEach((link, i) => {
+      link.style.transitionDelay = open ? `${180 + i * 70}ms` : '0ms';
+    });
+  }
+
+  burger.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
+  mobileLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false);
+  });
+
+  /* ---------- 4. SCROLL REVEAL ---------- */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  /* ---------- 5. NUMBER COUNTERS ---------- */
+  const counters = document.querySelectorAll('[data-count]');
+
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimal || '0', 10);
+    const duration = 1600;
+    const start = performance.now();
+    const suffix = el.querySelector('sup') ? el.querySelector('sup').outerHTML : '';
+
+    function frame(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const value = (target * eased).toFixed(decimals);
+      el.innerHTML = value + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+      else el.innerHTML = target.toFixed(decimals) + suffix;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          co.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => co.observe(c));
+  } else {
+    counters.forEach(el => {
+      const t = parseFloat(el.dataset.count);
+      const d = parseInt(el.dataset.decimal || '0', 10);
+      const sup = el.querySelector('sup') ? el.querySelector('sup').outerHTML : '';
+      el.innerHTML = t.toFixed(d) + sup;
+    });
+  }
+
+  /* ---------- 6. CUSTOM CURSOR ---------- */
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (finePointer && !reduceMotion) {
+    const dot = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let rx = mx, ry = my;
+
+    window.addEventListener('mousemove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.transform = `translate(${mx}px, ${my}px)`;
+    }, { passive: true });
+
+    (function loop() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.transform = `translate(${rx}px, ${ry}px)`;
+      requestAnimationFrame(loop);
+    })();
+
+    const hoverTargets = 'a, button, input, select, label, .service, .quote, .gallery figure, .master, .location';
+
+    document.addEventListener('mouseover', (e) => {
+      body.classList.toggle('cursor-active', !!e.target.closest(hoverTargets));
+    });
+    document.addEventListener('mouseleave', () => {
+      dot.style.opacity = '0';
+      ring.style.opacity = '0';
+    });
+    document.addEventListener('mouseenter', () => {
+      dot.style.opacity = '1';
+      ring.style.opacity = '1';
+    });
+  }
+
+  /* ---------- 7. HERO PARALLAX ---------- */
+  const heroMedia = document.querySelector('.hero__media img');
+
+  if (heroMedia && !reduceMotion && window.innerWidth > 900) {
+    let raf = false;
+    window.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < window.innerHeight * 1.2) {
+          heroMedia.style.transform = `translateY(${y * 0.06}px) scale(1.06)`;
+        }
+        raf = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- 8. SMOOTH ANCHOR SCROLL ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const id = this.getAttribute('href');
+      if (id === '#' || id.length < 2) return;
+
+      const target = document.querySelector(id);
+      if (!target) return;
+
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---------- 9. BOOKING FORM ---------- */
+  const form = document.getElementById('bookingForm');
+  const success = document.getElementById('formSuccess');
+
+  const phoneInput = document.getElementById('phone');
+  phoneInput.addEventListener('input', (e) => {
+    let digits = e.target.value.replace(/\D/g, '');
+    if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+    if (!digits.startsWith('7')) digits = '7' + digits;
+    digits = digits.slice(0, 11);
+
+    let out = '+7';
+    if (digits.length > 1) out += ' (' + digits.slice(1, 4);
+    if (digits.length >= 5) out += ') ' + digits.slice(4, 7);
+    if (digits.length >= 8) out += '-' + digits.slice(7, 9);
+    if (digits.length >= 10) out += '-' + digits.slice(9, 11);
+
+    e.target.value = out;
+  });
+
+  const dateInput = document.getElementById('date');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = form.name.value.trim();
+    const phoneDigits = form.phone.value.replace(/\D/g, '');
+
+    if (name.length < 2) {
+      form.name.focus();
+      form.name.style.borderBottomColor = '#d16b6b';
+      return;
+    }
+    if (phoneDigits.length !== 11) {
+      form.phone.focus();
+      form.phone.style.borderBottomColor = '#d16b6b';
+      return;
+    }
+    if (!form.service.value) {
+      form.service.focus();
+      return;
+    }
+
+    form.querySelectorAll('input, select').forEach(el => el.style.borderBottomColor = '');
+
+    success.classList.add('is-visible');
+    form.querySelector('button[type="submit"] span').textContent = 'Заявка отправлена';
+    form.querySelector('button[type="submit"]').disabled = true;
+
+    setTimeout(() => {
+      form.reset();
+      success.classList.remove('is-visible');
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = false;
+      btn.querySelector('span').textContent = 'Отправить заявку';
+    }, 6000);
+  });
+
+  form.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', () => { el.style.borderBottomColor = ''; });
+  });
+
+})();
+</script>
+</body>
+</html>
